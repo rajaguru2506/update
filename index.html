@@ -11,6 +11,16 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
+
+    <!--AUTH_GUARD-->
+    <script>
+      (function(){
+        try{
+          if(!localStorage.getItem('user_id')){ window.location.replace('signin.html'); }
+        }catch(e){ window.location.replace('signin.html'); }
+      })();
+    </script>
+
 </head>
 
 <body class="has-topbar app-page">
@@ -113,29 +123,29 @@
         </p>
 
         <!-- Reward Points -->
-        <div id="rewardPoints" style="margin: 10px 0; padding: 10px; background: #fef7ff; border-radius: 8px; border-left: 4px solid #8b5cf6; font-weight: 600; text-align: center;">
+        <div id="rewardPoints" style="margin: 10px 0; padding: 10px; background: #000000; border-radius: 8px; border-left: 4px solid #8b5cf6; font-weight: 600; text-align: center;">
             🎁 Reward points: 0
         </div>
 
         <!-- Plan Recommendation -->
-        <div id="planRecommendation" style="margin: 10px 0; padding: 12px; background: #f0f9ff; border-radius: 8px; border-left: 4px solid #3b82f6; font-size: 14px;">
+        <div id="planRecommendation" style="margin: 10px 0; padding: 12px; background: #000; border-radius: 8px; border-left: 4px solid #3b82f6; font-size: 14px; text-align: center;">
             <strong>📊 Prediction:</strong> Loading predictions...
         </div>
 
         <!-- AI Suggestion Box -->
-        <div id="aiSuggestion" style="margin-top: 15px; padding: 12px; background: #f0f9ff; border-radius: 8px; border-left: 4px solid #2563eb; font-size: 14px;">
+        <div id="aiSuggestion" style="margin-top: 15px; padding: 12px; background: #000000; border-radius: 8px; border-left: 4px solid #2563eb; font-size: 14px; text-align: center;">
             <strong>⚡ AI Suggestion:</strong> Loading your usage analysis...
         </div>
 
         <!-- Alerts List -->
-        <div id="alertsList" style="margin-top: 15px; padding: 12px; background: #fffbeb; border-radius: 8px; border-left: 4px solid #f59e0b; font-size: 14px;">
+        <div id="alertsList" style="margin-top: 15px; padding: 12px; background: #000000; border-radius: 8px; border-left: 4px solid #f59e0b; font-size: 14px; text-align: center;">
             <div style="text-align: center; color: #92400e;">
                 🔔 Loading alerts...
             </div>
         </div>
 
         <!-- Add Usage Button -->
-        <button id="addUsageBtn" class="subscribe-action" style="margin-top: 15px; background: #10b981; width: 100%;">
+        <button id="addUsageBtn" class="subscribe-action action-btn" style="margin-top: 10px; background: #10b981; width: 100%;">
             ➕ Add Daily Usage
         </button>
     </div>
@@ -178,14 +188,14 @@
         <h2>Weekly Usage Analytics</h2>
         <canvas id="usageChart"></canvas>
         <div style="margin-top: 20px;">
-            <a href="live.html" class="select-btn action-btn" style="width: auto; padding: 10px 20px; display: inline-flex; align-items: center; gap: 8px;">
+            <a href="live.html" class="select-btn auth-btn" style="width: auto; padding: 10px 20px; display: inline-flex; align-items: center; gap: 8px;">
                 ⚡ View Detailed Live Chart
             </a>
-        </div><br>
-    </div>
+        </div>
+    </div><br>
 
     <!-- BACKEND STATUS -->
-    <div class="status-section">
+    <div class="status-section brand-text">
         <h2>Backend Status</h2><br>
         <button class="btn btn-ghost check-btn auth-btn" onclick="checkBackend()">🔗 Check Backend Connection</button>
 

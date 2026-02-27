@@ -1360,33 +1360,42 @@ window.testLogin = async function() {
 
 // Main login function for signin.html
 window.handleLogin = async function() {
-    const email = document.getElementById('email')?.value?.trim() || 'demo@example.com';
-    const name = document.getElementById('fullName')?.value?.trim() || email.split('@')[0];
-    
+    const email = document.getElementById('email')?.value?.trim() || '';
+    const password = document.getElementById('password')?.value || '';
+    const name = document.getElementById('fullName')?.value?.trim() || (email ? email.split('@')[0] : '');
+
     console.log("🔐 Login attempt with:", email);
-    
+
+    if (!email) {
+        alert("Please enter your email address");
+        return;
+    }
     if (!email.includes('@')) {
         alert("Please enter a valid email address");
+        return;
+    }
+    if (!password || password.length < 4) {
+        alert("Please enter your password (min 4 characters)");
         return;
     }
 
     // Create user ID from email
     const USER_ID = email.split('@')[0].replace(/[^a-zA-Z0-9]/g, '').toLowerCase();
-    
-    // Store user data
+
+    // Store user data (demo local auth)
     localStorage.setItem("user_id", USER_ID);
     localStorage.setItem("user_email", email);
     localStorage.setItem("user_name", name);
-    
+
     console.log("✅ Login successful, redirecting...");
-    
+
     // Show success message
     showToast("✅ Login successful! Redirecting...", "success");
-    
-    // Redirect after 1 second
+
+    // Redirect after 600ms
     setTimeout(() => {
         window.location.href = "index.html";
-    }, 1000);
+    }, 600);
 };
 
 // Alias for handleLogin (for backward compatibility)

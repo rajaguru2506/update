@@ -98,10 +98,10 @@
             <div style="text-align: center; margin-top: 25px;">
                 <span style="color: #64748b;">Don't have an account? </span>
                 <a href="signup.html" class="auth-link">Sign up here</a>
-            </div>
+            </div><br>
             
             <!-- Demo Info -->
-            <div class="demo-info"><br>
+            <div class="demo-info brand-text">
                 <strong>🚀 How it works:</strong>
                 <ul>
                     <li>Enter any email address</li>
@@ -296,29 +296,32 @@ document.addEventListener('DOMContentLoaded', function () {
 </script>
 
 <script>
-  // Social sign-in (demo) - uses same flow as normal sign in
+  // Social sign-in (demo) - fills sample creds and reuses the same sign-in flow
   function socialLogin(provider){
     try{
-      var emailInput = document.getElementById('email');
-      var passInput = document.getElementById('password');
-      if(emailInput){
-        var demoEmail = (provider === 'google') ? 'google.user@demo.com'
-                     : (provider === 'twitter') ? 'twitter.user@demo.com'
-                     : 'facebook.user@demo.com';
-        emailInput.value = demoEmail;
-      }
-      if(passInput){ passInput.value = 'demo'; }
+      const emailInput = document.getElementById('email');
+      const passInput  = document.getElementById('password');
+
+      const map = {
+        facebook: "facebook.user@smartpower.com",
+        twitter:  "twitter.user@smartpower.com",
+        google:   "google.user@smartpower.com"
+      };
+
+      if (emailInput) emailInput.value = map[provider] || "user@smartpower.com";
+      if (passInput)  passInput.value  = "oauth-demo";
+
       // Prefer existing handler if present
       if (typeof window.handleSignIn === 'function') return window.handleSignIn();
-      if (typeof window.handleLogin === 'function') return window.handleLogin();
-      // Fallback
-      if(emailInput && emailInput.value){
+      if (typeof window.handleLogin  === 'function') return window.handleLogin();
+
+      // Fallback (if no handler exists)
+      if (emailInput && emailInput.value){
         localStorage.setItem('user_email', emailInput.value);
         window.location.href = 'index.html';
       }
     }catch(e){}
   }
 </script>
-
 </body>
 </html>

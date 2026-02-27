@@ -249,12 +249,14 @@ h1,h2,h3,.title{
   background:rgba(0,229,255,.08);
   border:1px solid rgba(0,229,255,.22);
   color:rgba(230,246,255,.92);
-  padding:12px 14px;
+  padding:10px 12px;
   border-radius:14px;
   text-decoration:none;
   display:inline-flex;align-items:center;justify-content:center;
-  gap:10px;
-  margin:6px 8px 0 0;
+  gap:8px;
+  margin:0;
+  width:auto;
+  white-space:nowrap;
   transition:transform .18s ease, box-shadow .18s ease, background .18s ease, border-color .18s ease;
 }
 .action-btn:hover{
@@ -580,3 +582,32 @@ a{color:inherit}
 .social-btn.twitter{ background: linear-gradient(135deg, rgba(29,161,242,.28), rgba(29,161,242,.10)); }
 .social-btn.google{ background: linear-gradient(135deg, rgba(234,67,53,.28), rgba(251,188,5,.12)); }
 
+
+
+/* Dashboard typography */
+.dashboard-box h2{
+  margin:0 0 12px;
+  font-family: 'Orbitron', system-ui, sans-serif;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:rgba(230,246,255,.96);
+  text-shadow:0 0 22px rgba(0,229,255,.18);
+}
+.dashboard-box .dash-plan{
+  margin:0 0 10px;
+  color:rgba(200,228,242,.92);
+}
+.dashboard-box .dash-plan span{
+  color:rgba(0,229,255,.95);
+  font-weight:700;
+}
+.dashboard-box .progress-label,
+.dashboard-box .hint,
+.dashboard-box .small,
+.dashboard-box .muted{
+  color:rgba(200,228,242,.86);
+}
+.dashboard-box .stat-inline strong,
+.dashboard-box .stat-inline b{
+  color:rgba(230,246,255,.95);
+}
